@@ -376,6 +376,8 @@
 % Mathematical operations
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+\newcommand{\oComplexConjugate}[1]{{#1}^{*}}
+
 \newcommand{\sDerivative}{\mathrm{d}}
 \newcommand{\sMaterialDerivative}{\mathrm{D}}
 \newcommand{\sPartialDerivative}{\partial}
@@ -403,6 +405,8 @@
 \newcommand{\oSecondPartialDerivative}[3]{%
 \frac{\sPartialDerivative^2 #1}{\sPartialDerivative #2 \, \sPartialDerivative #3}
 }
+
+\newcommand{\oCovariantDerivative}[2]{{#1}_{,#2}}
 
 \newcommand{\oUnweightedAverage}[1]{\overline{#1}\,}
 \newcommand{\oUnweightedFluctuation}[1]{#1'}
@@ -509,8 +513,14 @@
 
 \newComponentQuantity{\cRectangularCoordinate}{x}{y}{z}
 \newComponentQuantity{\cRectangularVelocity}{u}{v}{w}
-\newIndexNotationQuantity{\iRectangularCoordinate}{x}
-\newIndexNotationQuantity{\iRectangularVelocity}{u}
+
+\newIndexNotationPair{\iRectangularCoordinate}{\tRectangularCoordinate}{y}
+\newRankOneTensor{\iuRectangularCoordinate}{\ilRectangularCoordinate}{y}
+\newRankOneTensor{\tuRectangularCoordinate}{\tlRectangularCoordinate}{\oTransformedQuantity{y}}
+
+\newIndexNotationPair{\iRectangularVelocity}{\tRectangularVelocity}{v}
+\newRankOneTensor{\iuRectangularVelocity}{\ilRectangularVelocity}{v}
+\newRankOneTensor{\tuRectangularVelocity}{\tlRectangularVelocity}{\oTransformedQuantity{v}}
 
 \ifUseBMBold
 \newComponentQuantity{\cRectangularUnitVector}{\hat{\bm{i}}}{\hat{\bm{j}}}{\hat{\bm{k}}}
@@ -1052,6 +1062,12 @@
 \newRankTwoTensor{\iuuKroneckerDelta}{\iulKroneckerDelta}{\iluKroneckerDelta}{\illKroneckerDelta}{\delta}
 \newRankTwoTensor{\tuuKroneckerDelta}{\tulKroneckerDelta}{\tluKroneckerDelta}{\tllKroneckerDelta}{\oTransformedQuantity{\delta}}
 
+\newQuantity{\qCoordinateJacobianDeterminant}{J}
+\newIndexNotationPair{\iCoordinateJacobian}{\tCoordinateJacobian}{J}
+\newRankTwoTensor{\iuuCoordinateJacobian}{\iulCoordinateJacobian}{\iluCoordinateJacobian}{\illCoordinateJacobian}{J}
+\newRankTwoTensor{\tuuCoordinateJacobian}{\tulCoordinateJacobian}{\tluCoordinateJacobian}{\tllCoordinateJacobian}{\oTransformedQuantity{J}}
+
+\newQuantity{\qMetricTensorDeterminant}{g}
 \newIndexNotationPair{\iMetricTensor}{\tMetricTensor}{g}
 \newRankTwoTensor{\iuuMetricTensor}{\iulMetricTensor}{\iluMetricTensor}{\illMetricTensor}{g}
 \newRankTwoTensor{\tuuMetricTensor}{\tulMetricTensor}{\tluMetricTensor}{\tllMetricTensor}{\oTransformedQuantity{g}}
@@ -1172,8 +1188,9 @@
 \newLabeledQuantity{\qKolmogorovTimeScale}{\tau}{\qDissipationLengthScale}
 \newLabeledQuantity{\qKolmogorovVelocityScale}{\qVelocity}{\qDissipationLengthScale}
 
-\newQuantity{\qCompressibleStreamFunction}{\aStreamFunction}
-\newQuantity{\qIncompressibleStreamFunction}{\qStreamFunction}
+\newQuantity{\qUnsteadyStreamFunction}{\hat{\psi}}
+\newQuantity{\qCompressibleStreamFunction}{\Psi}
+\newQuantity{\qIncompressibleStreamFunction}{\psi}
 
 
 \newcommand{\oMaterialDerivative}[1]{%
