@@ -294,7 +294,7 @@ particular case while still allowing for more general usage.
 
 -------------------------------------------------------------------------------
 
-Copyright © 2020-2022 Andrew Trettel
+Copyright © 2020-2022 and 2026 Andrew Trettel
 
 This work may be distributed and/or modified under the conditions of the LaTeX
 Project Public License, either version 1.3 of this license or (at your option)
